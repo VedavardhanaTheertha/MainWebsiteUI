@@ -473,8 +473,10 @@ versions.
 
 The deployment entry point is `build/build.mjs`. It cleans generated output, builds
 theme/settings, media, Bhakti, Sevas, Events, and knowledge sections, generates the
-remaining website content, runs Next's static export, normalizes canonical URLs, and
-verifies the result. Shared preparation includes theme generation for local
+remaining website content (including `public/robots.txt`, which disallows `/cdn-cgi/` in
+indexable builds), runs Next's static export (including `public/_redirects` for Cloudflare
+Pages legacy route redirects), normalizes canonical, `hreflang` alternate, and `og:url`
+URLs per route, and verifies the result. Shared preparation includes theme generation for local
 development as well as builds. Test entry points prepare required generated content;
 CI can reuse preparation across lint, type checking, and tests while full environment
 builds remain independent. `next.config.ts` enables static export. The deployment
