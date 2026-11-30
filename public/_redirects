@@ -1,0 +1,17 @@
+# Cloudflare Pages permanent redirects for legacy or common mistyped URLs.
+/about /story 301
+/about-us /story 301
+/contact /connect 301
+/contact-us /connect 301
+/seva /sevas 301
+/donate /sevas 301
+/donations /sevas 301
+/media /albums 301
+/gallery /albums 301
+/event /events 301
+/panchang / 301
+/parampara /history/parampara 301
+/deities /history/deities 301
+/mathas /history/mathas 301
+/yajna /mantra-yajna 301
+/lekhana-yajna /mantra-yajna 301

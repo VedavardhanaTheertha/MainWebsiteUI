@@ -156,6 +156,22 @@ for (const file of htmlFiles) {
         (canonicals.length ? ` (found: ${canonicals.join(", ")}).` : " (found none).")
     );
   }
+  const xDefaults = [...html.matchAll(/<link rel="alternate" hrefLang="x-default" href="([^"]+)"\s*\/?\s*>/gi)]
+    .map((match) => match[1]);
+  if (xDefaults.length !== 1 || xDefaults[0] !== expected) {
+    problems.push(
+      `${relative} must contain exactly one x-default hreflang URL, "${expected}"` +
+        (xDefaults.length ? ` (found: ${xDefaults.join(", ")}).` : " (found none).")
+    );
+  }
+  const ogUrls = [...html.matchAll(/<meta property="og:url" content="([^"]+)"\s*\/?\s*>/gi)]
+    .map((match) => match[1]);
+  if (ogUrls.length !== 1 || ogUrls[0] !== expected) {
+    problems.push(
+      `${relative} must contain exactly one og:url, "${expected}"` +
+        (ogUrls.length ? ` (found: ${ogUrls.join(", ")}).` : " (found none).")
+    );
+  }
 }
 
 // ── Check 5: robots.txt matches the environment ──────────────────────────────
